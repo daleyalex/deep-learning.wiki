@@ -24,13 +24,17 @@ A neural network consists of multiple layers, each with its own set of weights a
 
 <img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 08_21_10 PM" src="https://github.com/user-attachments/assets/8fe1f62d-4018-432d-9d9e-2e44207abc69" />
 
+
 The two figures below illustrate the learning process in neural networks.
 
 In image recognition, early layers learn low-level facial features such as edges, eyes, and noses. Deeper layers combine these features into more abstract face representations, and the final layer maps this representation to an identity.
 
 Similarly, in digit classification, early layers learn strokes and simple shapes. These are then composed into higher-level digit representations, and the final layer assigns a digit label as the output.
 
-<img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 06_32_17 PM" src="https://github.com/user-attachments/assets/398115f9-dfe2-43b1-b331-05d485fe7cb7" />         <img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 06_32_50 PM" src="https://github.com/user-attachments/assets/dd9eadf3-ff68-4091-98c4-f301740affda" />
+<div style="display: flex; gap: 10px;">
+<img style="width: 50%;" width="400" height="250" alt="ChatGPT Image Dec 26, 2025, 06_32_17 PM" src="https://github.com/user-attachments/assets/398115f9-dfe2-43b1-b331-05d485fe7cb7" />         
+<img style="width: 50%;" width="400" height="250" alt="ChatGPT Image Dec 26, 2025, 06_32_50 PM" src="https://github.com/user-attachments/assets/dd9eadf3-ff68-4091-98c4-f301740affda" />
+</div>
 
 
 Each layer progressively identifies useful structure in the input and uses it to refine the partitioning of the input space. The final layer then maps this transformed representation to the target output. This hierarchical refinement can be seen in the figures above.
