@@ -203,4 +203,4 @@ Combining both terms:
 
 $$
 \delta^{(l-1)} = \frac{\partial \mathcal{L}}{\partial z^{(l-1)}} = \left( (W^{(l)})^{T} \delta^{(l)} \right) \odot g'(z^{(l-1)})
-$
+$$
