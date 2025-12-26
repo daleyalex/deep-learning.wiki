@@ -8,9 +8,10 @@ $$
 
 where $$x$$ is the input, $$\hat{y}$$ is the model’s prediction, and $$\theta$$ denotes the learned parameters.
 
-
-<img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 06_16_00 PM" src="https://github.com/user-attachments/assets/5aee02e4-4280-415f-95e6-e9ecea9e9050" />
-
+<div style="display: flex; gap: 10px;">
+<img style="width: 50%;" width="400" height="250" alt="ChatGPT Image Dec 26, 2025, 06_16_00 PM" src="https://github.com/user-attachments/assets/5aee02e4-4280-415f-95e6-e9ecea9e9050" />
+<img style="width: 50%;" width="400" height="250" alt="ChatGPT Image Dec 26, 2025, 06_21_01 PM" src="https://github.com/user-attachments/assets/f1c5ed30-5e24-4c8a-925b-5b7937fb00a6" />
+</div>
 
 You can think of a neural network like a television.
 The input 
@@ -18,11 +19,11 @@ $$𝑥$$ is the satellite signal, and the output
 $$\hat{y}$$ is the picture displayed on the screen.
 The weights and biases act like tuning knobs on the TV—adjusting brightness, contrast, and alignment—shaping how the incoming signal is transformed into the final image.
 
-<img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 06_21_01 PM" src="https://github.com/user-attachments/assets/f1c5ed30-5e24-4c8a-925b-5b7937fb00a6" />
+
 
 A neural network consists of multiple layers, each with its own set of weights and biases that transform the input representation before passing it to the next layer. The final layer of a neural network is called the output layer, while all intermediate layers between the input and output are referred to as hidden layers.
 
-<img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 08_21_10 PM" src="https://github.com/user-attachments/assets/8fe1f62d-4018-432d-9d9e-2e44207abc69" />
+<img width="400" height="250" alt="ChatGPT Image Dec 26, 2025, 08_21_10 PM" src="https://github.com/user-attachments/assets/8fe1f62d-4018-432d-9d9e-2e44207abc69" />
 
 
 The two figures below illustrate the learning process in neural networks.
