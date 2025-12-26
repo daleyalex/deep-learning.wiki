@@ -39,8 +39,7 @@ Importantly, the input space is not partitioned using simple linear boundaries, 
 
 This non-linearity is introduced through an activation function, which is applied after the linear transformation defined by the layer’s weights and biases. Activation functions enable the network to model complex relationships that would be impossible using linear transformations alone.
 
-<img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 06_32_04 PM" src="https://github.com/user-attachments/assets/c3af5b65-3e6d-41c4-8b62-7b0352d92172" />
-<img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 06_44_26 PM" src="https://github.com/user-attachments/assets/e84bffa8-37a6-4686-8385-56ae8e230a91" />
+<img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 06_32_04 PM" src="https://github.com/user-attachments/assets/c3af5b65-3e6d-41c4-8b62-7b0352d92172" /> <img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 06_44_26 PM" src="https://github.com/user-attachments/assets/e84bffa8-37a6-4686-8385-56ae8e230a91" />
 
 You can imagine the linear weights and bias computing an intermediate value of the form
 
