@@ -66,5 +66,7 @@ An activation function is then applied on top of this linear combination. For ex
 
 The sigmoid function squashes its input into the range $(0, 1)$, introducing non-linearity and allowing the network to model complex decision boundaries.
 
+So far, we have developed a foundational understanding of neural networks. In the remaining sections of this wiki, we will build on this foundation and explore the following topics in greater depth:
 
 
+<img align="left" width="500" height="800" alt="ChatGPT Image Dec 27, 2025, 12_32_57 AM" src="https://github.com/user-attachments/assets/b9ac7bed-b16d-4ab3-a802-3aedc6986a01" />
