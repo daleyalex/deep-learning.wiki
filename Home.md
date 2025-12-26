@@ -8,4 +8,47 @@ $$
 
 where $$x$$ is the input, $$\hat{y}$$ is the model’s prediction, and $$\theta$$ denotes the learned parameters.
 
-<img width="1536" height="1024" alt="ChatGPT Image Dec 26, 2025, 06_16_00 PM" src="https://github.com/user-attachments/assets/61f68473-4c55-4194-8480-88dbd088f1a0" /> sdasdxasd
+
+<img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 06_16_00 PM" src="https://github.com/user-attachments/assets/5aee02e4-4280-415f-95e6-e9ecea9e9050" />
+
+
+You can think of a neural network like a television.
+The input 
+$$𝑥$$ is the satellite signal, and the output 
+$$\hat{y}$$ is the picture displayed on the screen.
+The weights and biases act like tuning knobs on the TV—adjusting brightness, contrast, and alignment—shaping how the incoming signal is transformed into the final image.
+
+<img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 06_21_01 PM" src="https://github.com/user-attachments/assets/f1c5ed30-5e24-4c8a-925b-5b7937fb00a6" />
+
+A neural network consists of multiple layers, each with its own set of weights and biases that transform the input representation before passing it to the next layer. The final layer of a neural network is called the output layer, while all intermediate layers between the input and output are referred to as hidden layers.
+
+<img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 08_21_10 PM" src="https://github.com/user-attachments/assets/8fe1f62d-4018-432d-9d9e-2e44207abc69" />
+
+The two figures below illustrate the learning process in neural networks.
+
+In image recognition, early layers learn low-level facial features such as edges, eyes, and noses. Deeper layers combine these features into more abstract face representations, and the final layer maps this representation to an identity.
+
+Similarly, in digit classification, early layers learn strokes and simple shapes. These are then composed into higher-level digit representations, and the final layer assigns a digit label as the output.
+
+<img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 06_32_17 PM" src="https://github.com/user-attachments/assets/398115f9-dfe2-43b1-b331-05d485fe7cb7" />         <img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 06_32_50 PM" src="https://github.com/user-attachments/assets/dd9eadf3-ff68-4091-98c4-f301740affda" />
+
+
+Each layer progressively identifies useful structure in the input and uses it to refine the partitioning of the input space. The final layer then maps this transformed representation to the target output. This hierarchical refinement can be seen in the figures above.
+
+Importantly, the input space is not partitioned using simple linear boundaries, but through complex, non-linear patterns. To learn such patterns, neural networks must introduce non-linearity at every layer.
+
+This non-linearity is introduced through an activation function, which is applied after the linear transformation defined by the layer’s weights and biases. Activation functions enable the network to model complex relationships that would be impossible using linear transformations alone.
+
+<img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 06_32_04 PM" src="https://github.com/user-attachments/assets/c3af5b65-3e6d-41c4-8b62-7b0352d92172" />
+<img width="500" height="300" alt="ChatGPT Image Dec 26, 2025, 06_44_26 PM" src="https://github.com/user-attachments/assets/e84bffa8-37a6-4686-8385-56ae8e230a91" />
+
+You can imagine the linear weights and bias computing an intermediate value of the form
+
+z = W $$a^{(l-1)}$$ + b.
+Here, $$a^{(l-1)}$$ denotes the output (activations) from the previous layer.
+An activation function is then applied on top of this linear combination. For example, using the sigmoid activation, the output of the layer becomes $$\sigma(z)$$, where the sigmoid function is defined as $$\sigma(z) = \frac{1}{1 + e^{-z}}$$.
+
+The sigmoid function squashes its input into the range $(0, 1)$, introducing non-linearity and allowing the network to model complex decision boundaries.
+
+
+
