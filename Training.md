@@ -46,733 +46,161 @@ $$
 
 captures at the final layer.
 
-For many common model and loss function combinations, this error signal simplifies to a particularly elegant form.
-Why 
-$$
-𝑦
-^
-−
-𝑦
-y
-^	​
+## Why $\hat{y} - y$ Appears: Softmax + Cross-Entropy
 
-−y$$ Appears: Softmax + Cross-Entropy
-Setup
+### Setup
 
 Consider the common classification setting with a softmax output layer and cross-entropy loss.
 
 Let:
 
-𝑧
-z denote the logits
-
-𝑦
-^
-=
-s
-o
-f
-t
-m
-a
-x
-(
-𝑧
-)
-y
-^
-	​
-
-=softmax(z) denote the predicted probabilities
-
-𝑦
-y denote the true label encoded as a one-hot vector
+- $z$ denote the logits  
+- $\hat{y} = \mathrm{softmax}(z)$ denote the predicted probabilities  
+- $y$ denote the true label encoded as a one-hot vector  
 
 Then the gradient of the loss with respect to the logits is:
 
-∂
-𝐿
-∂
-𝑧
-=
-𝑦
-^
-−
-𝑦
-∂z
-∂L
-	​
-
-=
-y
-^
-	​
-
-−y
-	​
-
+$$
+\frac{\partial \mathcal{L}}{\partial z} = \hat{y} - y
+$$
 
 This result is not a coincidence. It arises from an elegant cancellation between:
-
-the derivative of the softmax function, and
-
-the derivative of the cross-entropy loss.
+- the derivative of the softmax function, and
+- the derivative of the cross-entropy loss.
 
 The resulting gradient directly encodes how much each logit must change in order to correct the prediction.
 
-Backpropagation Through a Layer
+---
 
-For layer 
-𝑙
-l, define:
+## Backpropagation Through a Layer
 
-𝑧
-(
-𝑙
-)
-=
-𝑊
-(
-𝑙
-)
-𝑎
-(
-𝑙
-−
-1
-)
-+
-𝑏
-(
-𝑙
-)
-,
-z
-(l)
-=W
-(l)
-a
-(l−1)
-+b
-(l)
-,
+For layer $l$, define:
+
+$$
+z^{(l)} = W^{(l)} a^{(l-1)} + b^{(l)}
+$$
 
 where:
+- $a^{(l-1)}$ are the activations from the previous layer  
+- $z^{(l)}$ is the pre-activation (logits for the final layer)  
+- $a^{(l)} = g(z^{(l)})$ are the activations after applying the non-linear activation function $g$
 
-𝑎
-(
-𝑙
-−
-1
-)
-a
-(l−1)
- are the activations from the previous layer
+---
 
-𝑧
-(
-𝑙
-)
-z
-(l)
- is the pre-activation (logits for the final layer)
-
-𝑎
-(
-𝑙
-)
-=
-𝑔
-(
-𝑧
-(
-𝑙
-)
-)
-a
-(l)
-=g(z
-(l)
-) are the activations after applying the non-linear activation function 
-𝑔
-g
-
-Step 1: Known Quantity from the Forward Pass
+### Step 1: Known Quantity from the Forward Pass
 
 From the final layer (or from later layers in the network), we already have:
 
-𝛿
-(
-𝑙
-)
-≡
-∂
-𝐿
-∂
-𝑧
-(
-𝑙
-)
-.
-δ
-(l)
-≡
-∂z
-(l)
-∂L
-	​
-
-.
+$$
+\delta^{(l)} \equiv \frac{\partial \mathcal{L}}{\partial z^{(l)}}
+$$
 
 For the softmax + cross-entropy case, this simplifies to:
 
-𝛿
-(
-𝑙
-)
-=
-𝑦
-^
-−
-𝑦
-.
-δ
-(l)
-=
-y
-^
-	​
+$$
+\delta^{(l)} = \hat{y} - y
+$$
 
-−y.
-Step 2: Quantity Needed for Backpropagation
+---
+
+### Step 2: Quantity Needed for Backpropagation
 
 To propagate gradients to the previous layer, we need:
 
-∂
-𝐿
-∂
-𝑎
-(
-𝑙
-−
-1
-)
-,
-∂a
-(l−1)
-∂L
-	​
+$$
+\frac{\partial \mathcal{L}}{\partial a^{(l-1)}}
+$$
 
-,
+since this term feeds directly into layer $l-1$.
 
-since this term feeds directly into layer 
-𝑙
-−
-1
-l−1.
+---
 
-Step 3: Apply the Chain Rule
+### Step 3: Apply the Chain Rule
 
 Using the chain rule:
 
-∂
-𝐿
-∂
-𝑎
-(
-𝑙
-−
-1
-)
-=
-∂
-𝐿
-∂
-𝑧
-(
-𝑙
-)
-⋅
-∂
-𝑧
-(
-𝑙
-)
-∂
-𝑎
-(
-𝑙
-−
-1
-)
-.
-∂a
-(l−1)
-∂L
-	​
+$$
+\frac{\partial \mathcal{L}}{\partial a^{(l-1)}} = \frac{\partial \mathcal{L}}{\partial z^{(l)}} \cdot \frac{\partial z^{(l)}}{\partial a^{(l-1)}}
+$$
 
-=
-∂z
-(l)
-∂L
-	​
+---
 
-⋅
-∂a
-(l−1)
-∂z
-(l)
-	​
-
-.
-Step 4: Compute Each Term
+### Step 4: Compute Each Term
 
 The first term is already known:
 
-∂
-𝐿
-∂
-𝑧
-(
-𝑙
-)
-=
-𝛿
-(
-𝑙
-)
-.
-∂z
-(l)
-∂L
-	​
-
-=δ
-(l)
-.
+$$
+\frac{\partial \mathcal{L}}{\partial z^{(l)}} = \delta^{(l)}
+$$
 
 From the forward equation:
 
-𝑧
-(
-𝑙
-)
-=
-𝑊
-(
-𝑙
-)
-𝑎
-(
-𝑙
-−
-1
-)
-+
-𝑏
-(
-𝑙
-)
-,
-z
-(l)
-=W
-(l)
-a
-(l−1)
-+b
-(l)
-,
+$$
+z^{(l)} = W^{(l)} a^{(l-1)} + b^{(l)}
+$$
 
-the Jacobian with respect to 
-𝑎
-(
-𝑙
-−
-1
-)
-a
-(l−1)
- is:
+the Jacobian with respect to $a^{(l-1)}$ is:
 
-∂
-𝑧
-(
-𝑙
-)
-∂
-𝑎
-(
-𝑙
-−
-1
-)
-=
-𝑊
-(
-𝑙
-)
-.
-∂a
-(l−1)
-∂z
-(l)
-	​
-
-=W
-(l)
-.
+$$
+\frac{\partial z^{(l)}}{\partial a^{(l-1)}} = W^{(l)}
+$$
 
 Because gradients propagate backward, we use the transpose:
 
-∂
-𝐿
-∂
-𝑎
-(
-𝑙
-−
-1
-)
-=
-(
-𝑊
-(
-𝑙
-)
-)
-𝑇
-𝛿
-(
-𝑙
-)
-∂a
-(l−1)
-∂L
-	​
+$$
+\frac{\partial \mathcal{L}}{\partial a^{(l-1)}} = (W^{(l)})^{T} \delta^{(l)}
+$$
 
-=(W
-(l)
-)
-T
-δ
-(l)
-	​
+---
 
-Deriving 
-𝛿
-(
-𝑙
-−
-1
-)
-=
-∂
-𝐿
-∂
-𝑧
-(
-𝑙
-−
-1
-)
-δ
-(l−1)
-=
-∂z
-(l−1)
-∂L
-	​
+## Deriving $\delta^{(l-1)}$
 
+Recall that for layer $l-1$:
 
-Recall that for layer 
-𝑙
-−
-1
-l−1:
+$$
+a^{(l-1)} = g(z^{(l-1)})
+$$
 
-𝑎
-(
-𝑙
-−
-1
-)
-=
-𝑔
- ⁣
-(
-𝑧
-(
-𝑙
-−
-1
-)
-)
-,
-a
-(l−1)
-=g(z
-(l−1)
-),
+From the previous step in backpropagation:
 
-where 
-𝑔
-(
-⋅
-)
-g(⋅) is the activation function.
+$$
+\frac{\partial \mathcal{L}}{\partial a^{(l-1)}} = (W^{(l)})^{T} \delta^{(l)}
+$$
 
-From the previous step in backpropagation, we already have:
+---
 
-∂
-𝐿
-∂
-𝑎
-(
-𝑙
-−
-1
-)
-=
-(
-𝑊
-(
-𝑙
-)
-)
-𝑇
-𝛿
-(
-𝑙
-)
-.
-∂a
-(l−1)
-∂L
-	​
+### Apply the Chain Rule
 
-=(W
-(l)
-)
-T
-δ
-(l)
-.
-Apply the Chain Rule
+To obtain the gradient with respect to $z^{(l-1)}$:
 
-To obtain the gradient with respect to 
-𝑧
-(
-𝑙
-−
-1
-)
-z
-(l−1)
-, we apply the chain rule:
+$$
+\frac{\partial \mathcal{L}}{\partial z^{(l-1)}} = \frac{\partial \mathcal{L}}{\partial a^{(l-1)}} \odot \frac{\partial a^{(l-1)}}{\partial z^{(l-1)}}
+$$
 
-∂
-𝐿
-∂
-𝑧
-(
-𝑙
-−
-1
-)
-=
-∂
-𝐿
-∂
-𝑎
-(
-𝑙
-−
-1
-)
-⊙
-∂
-𝑎
-(
-𝑙
-−
-1
-)
-∂
-𝑧
-(
-𝑙
-−
-1
-)
-,
-∂z
-(l−1)
-∂L
-	​
+where $\odot$ denotes element-wise (Hadamard) multiplication.
 
-=
-∂a
-(l−1)
-∂L
-	​
+---
 
-⊙
-∂z
-(l−1)
-∂a
-(l−1)
-	​
-
-,
-
-where 
-⊙
-⊙ denotes element-wise (Hadamard) multiplication.
-
-Compute Each Term
+### Compute Each Term
 
 The first term is already known:
 
-∂
-𝐿
-∂
-𝑎
-(
-𝑙
-−
-1
-)
-=
-(
-𝑊
-(
-𝑙
-)
-)
-𝑇
-𝛿
-(
-𝑙
-)
-.
-∂a
-(l−1)
-∂L
-	​
-
-=(W
-(l)
-)
-T
-δ
-(l)
-.
+$$
+\frac{\partial \mathcal{L}}{\partial a^{(l-1)}} = (W^{(l)})^{T} \delta^{(l)}
+$$
 
 The second term is the derivative of the activation function:
 
-∂
-𝑎
-(
-𝑙
-−
-1
-)
-∂
-𝑧
-(
-𝑙
-−
-1
-)
-=
-𝑔
-′
- ⁣
-(
-𝑧
-(
-𝑙
-−
-1
-)
-)
-.
-∂z
-(l−1)
-∂a
-(l−1)
-	​
+$$
+\frac{\partial a^{(l-1)}}{\partial z^{(l-1)}} = g'(z^{(l-1)})
+$$
 
-=g
-′
-(z
-(l−1)
-).
-Final Result
+---
+
+### Final Result
 
 Combining both terms:
 
-𝛿
-(
-𝑙
-−
-1
-)
-=
-∂
-𝐿
-∂
-𝑧
-(
-𝑙
-−
-1
-)
-=
-(
-(
-𝑊
-(
-𝑙
-)
-)
-𝑇
-𝛿
-(
-𝑙
-)
-)
-⊙
-𝑔
-′
- ⁣
-(
-𝑧
-(
-𝑙
-−
-1
-)
-)
-δ
-(l−1)
-=
-∂z
-(l−1)
-∂L
-	​
-
-=((W
-(l)
-)
-T
-δ
-(l)
-)⊙g
-′
-(z
-(l−1)
-)
-	​
-
+$$
+\delta^{(l-1)} = \frac{\partial \mathcal{L}}{\partial z^{(l-1)}} = \left( (W^{(l)})^{T} \delta^{(l)} \right) \odot g'(z^{(l-1)})
+$
