@@ -19,11 +19,20 @@ $$𝑥$$ is the satellite signal, and the output
 $$\hat{y}$$ is the picture displayed on the screen.
 The weights and biases act like tuning knobs on the TV—adjusting brightness, contrast, and alignment—shaping how the incoming signal is transformed into the final image.
 
+<div style="display: flow-root;">
+<img align="left" width="500" height="300" style="float: left; margin-right: 15px; width: 200px;" alt="ChatGPT Image Dec 26, 2025, 08_21_10 PM" src="https://github.com/user-attachments/assets/8fe1f62d-4018-432d-9d9e-2e44207abc69" />
+<p>
 
 
-A neural network consists of multiple layers, each with its own set of weights and biases that transform the input representation before passing it to the next layer. The final layer of a neural network is called the output layer, while all intermediate layers between the input and output are referred to as hidden layers.
+A neural network consists of multiple layers, each with its own set of weights and biases that transform the input representation before passing it to the next layer. The final layer of a neural network is called the output layer, while all intermediate layers between the input and output are referred to as hidden layers.    
+</p>
+</div>
 
-<img width="400" height="250" alt="ChatGPT Image Dec 26, 2025, 08_21_10 PM" src="https://github.com/user-attachments/assets/8fe1f62d-4018-432d-9d9e-2e44207abc69" />
+
+<hr align="center">
+
+
+
 
 
 The two figures below illustrate the learning process in neural networks.
