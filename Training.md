@@ -6,8 +6,6 @@ Activation functions introduce non-linearity, allowing the network to represent 
 
 A neural network represents a parameterized function that partitions the input space into regions and assigns outputs to those regions. Because many real-world input–output relationships cannot be represented by a single linear partition, the network must be able to create non-linear decision boundaries. Non-linear activation functions are what make this possible.
 
-Each layer progressively identifies useful structure in the input and uses it to refine the partitioning of the input space. The final layer maps this transformed representation to the target output.
-
 Each layer has weights and biases that are learned so as to produce progressively more useful representations of the input, in a way that reduces the loss at the final output layer.
 
 Training is an iterative process in which the model repeatedly adjusts its parameters to make predictions closer to the labels, as measured by a loss function, by minimizing that loss.
