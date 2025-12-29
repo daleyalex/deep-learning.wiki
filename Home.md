@@ -137,4 +137,6 @@ e. <a href="https://github.com/daleyalex/deep-learning/wiki/Data-and-Distributio
 
 f. <a href="https://github.com/daleyalex/deep-learning/wiki/Interpretability-and-Limitations"> Interpretability & limitations
 
+g. End to End project (Under Construction)
+
 Each section expands on the core ideas introduced here, showing how they are applied in practice across different architectures and learning scenarios.
