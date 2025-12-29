@@ -1,43 +1,30 @@
 
 ### Part I: Foundations 
 
-a. Representations and partitioning
+a. <a href="https://github.com/daleyalex/deep-learning/wiki/Input-Representation-and-Partitioning"> Representations and partitioning </a>
 
-b. Activation functions
+b. <a href= "https://github.com/daleyalex/deep-learning/wiki/Activation-Functions"> Activation functions </a>
 
-c. Loss functions
+c. <a href= "https://github.com/daleyalex/deep-learning/wiki/Loss-Functions"> Loss functions </a>
 
-d. Initialization & signal propagation
+d. <a href= "https://github.com/daleyalex/deep-learning/wiki/Initialization-&-Signal-Propagation"> Initialization & signal propagation </a>
 
-     . Why random initialization matters
-     . Xavier / He initialization (intuition, not formulas)
-     . Vanishing & exploding gradients (before optimizers exist)
+e. <a href= "https://github.com/daleyalex/deep-learning/wiki/Normalization-Layers"> Normalization layers </a>
 
-e. Normalization layers
-     . BatchNorm, LayerNorm (intuition, not math)
-     . Why normalization stabilizes training
 
 ### Part II: Training & Optimization
 
-a. Gradient descent 
+a. <a href="https://github.com/daleyalex/deep-learning/wiki/Gradient-Descent"> Gradient descent 
 
-b. Gradient descent with momentum
+b. <a href ="https://github.com/daleyalex/deep-learning/wiki/Gradient-Descent-with-Momentum"> Gradient descent with momentum
 
-c. RMSProp
+c. <a href="https://github.com/daleyalex/deep-learning/wiki/RMSProp"> RMSProp
 
-d. Adam
+d. <a href="https://github.com/daleyalex/deep-learning/wiki/Adam"> Adam
 
-e. Learning rate schedules
+e. <a href="https://github.com/daleyalex/deep-learning/wiki/Learning-rate-schedules"> Learning rate schedules
 
-     . Warm-up
-     . Decay
-     . Cosine schedules
-     . Why learning rate matters more than optimizer choice
-
-f. Batch size & stochasticity
-
-     . SGD noise as implicit regularization
-     . Mini-batch vs full-batch behavior
+f. <a href= "https://github.com/daleyalex/deep-learning/wiki/Batch-Size-and-Stochasticity"> Batch size & stochasticity
 
 ### Part III: Generalization
 
