@@ -70,3 +70,71 @@ So far, we have developed a foundational understanding of neural networks. In th
 
 
 <img align="left" width="500" height="800" alt="ChatGPT Image Dec 27, 2025, 12_32_57 AM" src="https://github.com/user-attachments/assets/b9ac7bed-b16d-4ab3-a802-3aedc6986a01" />
+
+### Part I: Foundations 
+
+a. <a href="https://github.com/daleyalex/deep-learning/wiki/Input-Representation-and-Partitioning"> Representations and partitioning </a>
+
+b. <a href= "https://github.com/daleyalex/deep-learning/wiki/Activation-Functions"> Activation functions </a>
+
+c. <a href= "https://github.com/daleyalex/deep-learning/wiki/Loss-Functions"> Loss functions </a>
+
+d. <a href= "https://github.com/daleyalex/deep-learning/wiki/Initialization-&-Signal-Propagation"> Initialization & signal propagation </a>
+
+e. <a href= "https://github.com/daleyalex/deep-learning/wiki/Normalization-Layers"> Normalization layers </a>
+
+
+### Part II: Training & Optimization
+
+a. <a href="https://github.com/daleyalex/deep-learning/wiki/Gradient-Descent"> Gradient descent 
+
+b. <a href ="https://github.com/daleyalex/deep-learning/wiki/Gradient-Descent-with-Momentum"> Gradient descent with momentum
+
+c. <a href="https://github.com/daleyalex/deep-learning/wiki/RMSProp"> RMSProp
+
+d. <a href="https://github.com/daleyalex/deep-learning/wiki/Adam"> Adam
+
+e. <a href="https://github.com/daleyalex/deep-learning/wiki/Learning-rate-schedules"> Learning rate schedules
+
+f. <a href= "https://github.com/daleyalex/deep-learning/wiki/Batch-Size-and-Stochasticity"> Batch size & stochasticity
+
+### Part III: Generalization
+
+a. <a href="https://github.com/daleyalex/deep-learning/wiki/Overfitting"> Overfitting
+
+b. <a href="https://github.com/daleyalex/deep-learning/wiki/Regularization"> Regularization
+
+c. <a href="https://github.com/daleyalex/deep-learning/wiki/Data-Augmentation"> Data augmentation
+
+d. <a href="https://github.com/daleyalex/deep-learning/wiki/Implicit-regularization"> Implicit regularization
+
+e. <a href="https://github.com/daleyalex/deep-learning/wiki/_new"> Bias–variance tradeoff (modern view)
+
+### Part IV: Architectures
+
+a. <a href="https://github.com/daleyalex/deep-learning/wiki/Inductive-bias-and-architecture-choice"> Inductive bias & architecture choice
+
+b. <a href="https://github.com/daleyalex/deep-learning/wiki/CNNs"> CNNs
+
+c. <a href="https://github.com/daleyalex/deep-learning/wiki/RNNs"> RNNs
+
+d. <a href="https://github.com/daleyalex/deep-learning/wiki/Transformers"> Transformers
+
+e. <a href="https://github.com/daleyalex/deep-learning/wiki/Embeddings-and-Representation-Spaces"> Embeddings & representation spaces
+
+
+### Part V: Practice & Systems
+
+a. <a href="https://github.com/daleyalex/deep-learning/wiki/Debugging-models"> Debugging models
+
+b. <a href="https://github.com/daleyalex/deep-learning/wiki/Scaling"> Scaling
+
+c. <a href="https://github.com/daleyalex/deep-learning/wiki/Evaluation"> Evaluation
+
+d. <a href="https://github.com/daleyalex/deep-learning/wiki/Evaluation-metrics-&-calibration"> Evaluation metrics & calibration
+
+e. <a href="https://github.com/daleyalex/deep-learning/wiki/Data-and-Distribution-Shift"> Data & distribution shift
+
+f. <a href="https://github.com/daleyalex/deep-learning/wiki/Interpretability-and-Limitations"> Interpretability & limitations
+
+Each section expands on the core ideas introduced here, showing how they are applied in practice across different architectures and learning scenarios.
