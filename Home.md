@@ -83,6 +83,8 @@ d. <a href= "https://github.com/daleyalex/deep-learning/wiki/Initialization-&-Si
 
 e. <a href= "https://github.com/daleyalex/deep-learning/wiki/Normalization-Layers"> Normalization layers </a>
 
+f. <a href= "https://github.com/daleyalex/deep-learning/wiki/Backprop-Math"> Backprop Math
+
 
 ### Part II: Training & Optimization
 
