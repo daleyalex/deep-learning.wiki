@@ -93,7 +93,7 @@ He initialization scales weights so that:
 This is the default choice for most modern deep networks using ReLU or its variants.
 
 ---
-What initialization is typically used for the output layer
+### What initialization is typically used for the output layer
 Weights
 
 The output layer weights are usually initialized using:
