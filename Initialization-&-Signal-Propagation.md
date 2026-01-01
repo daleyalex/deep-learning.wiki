@@ -93,6 +93,25 @@ He initialization scales weights so that:
 This is the default choice for most modern deep networks using ReLU or its variants.
 
 ---
+What initialization is typically used for the output layer
+Weights
+
+The output layer weights are usually initialized using:
+
+- Xavier initialization (for tanh / linear / softmax logits)
+
+- He initialization (if the preceding activation is ReLU)
+
+The same rules apply as for hidden layers.
+
+In practice:
+
+Most frameworks apply the same initializer to all layers by default
+
+You rarely need to special-case the output weights
+
+---
+
 
 ### Key Takeaway
 
