@@ -36,6 +36,8 @@ BatchNorm works best when:
 - Batch sizes are reasonably large
 - Training and inference behavior are carefully handled
 
+<img width="500" height="300" alt="ChatGPT Image Jan 2, 2026, 08_55_38 PM" src="https://github.com/user-attachments/assets/0d95c3df-a9b9-47c6-8cb6-7a5053904b78" />
+
 ---
 
 ### Layer Normalization (LayerNorm)
@@ -51,6 +53,7 @@ LayerNorm is especially useful for:
 - Sequence models
 - Transformers
 - Small or variable batch sizes
+<img width="500" height="300" alt="ChatGPT Image Jan 2, 2026, 08_55_54 PM" src="https://github.com/user-attachments/assets/3b1fc4fc-6440-4e3b-9dbb-0f09aa566319" />
 
 ---
 
