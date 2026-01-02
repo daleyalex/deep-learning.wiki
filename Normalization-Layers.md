@@ -118,8 +118,6 @@ LayerNorm is especially useful for:
 - Small or variable batch sizes
 <img width="500" height="300" alt="ChatGPT Image Jan 2, 2026, 08_55_54 PM" src="https://github.com/user-attachments/assets/3b1fc4fc-6440-4e3b-9dbb-0f09aa566319" />
 
-## Layer Normalization (GitHub-friendly)
-
 Layer normalization is applied between the linear transformation and the activation function.
 
 Unlike batch normalization, it normalizes **across features within a single example**, not across the batch.
