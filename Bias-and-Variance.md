@@ -157,7 +157,7 @@ Bias exists because of:
 - Optimization limits
 
 Human error simply helps us *measure* it.
-<img width="500" height="300" alt="ChatGPT Image Jan 2, 2026, 11_57_35 PM" src="https://github.com/user-attachments/assets/521f30f9-d33a-4d97-866f-18f88de5c866" />
+<img width="500" height="300" alt="ChatGPT Image Jan 3, 2026, 12_16_55 AM" src="https://github.com/user-attachments/assets/021c2f1c-425b-4b61-b578-2dff476f2075" />
 
 ---
 
