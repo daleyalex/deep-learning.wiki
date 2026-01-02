@@ -399,12 +399,6 @@ It stabilizes optimization, not expressiveness.
 
 ---
 
-## One-Line Intuition
-
-Normalization counteracts instability introduced by initialization, depth, learning rate, feature scale, and training dynamics — allowing learning to focus on structure rather than scale.
-
----
-
 ### Final Takeaway
 
 Normalization layers do not change what a network can represent.  
