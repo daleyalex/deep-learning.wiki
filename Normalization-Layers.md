@@ -216,6 +216,144 @@ It improves how efficiently that capacity can be trained.
 
 ---
 
+### Think in Terms of What Each Stage Does
+
+A typical layer looks like:
+
+linear → normalize → activate
+
+Each step has a different role.
+
+---
+
+### What the Linear Transformation Does
+
+The linear step:
+
+z = W a^(l-1) + b
+
+- Mixes features - Each output feature is a weighted sum of all input features
+
+- Scales them - The weights control magnitude.
+
+- Shifts them - The bias term adds a constant offset.
+
+This is where most instability is introduced:
+
+- Large weights amplify signals
+
+- Many summed inputs increase variance
+
+- Biases shift distributions
+
+So z can have wildly different statistics from layer to layer.
+
+---
+
+### Why You Normalize After the Linear Step
+
+Normalization needs to act on the raw signal produced by the weights.
+
+If you normalized before the linear step:
+
+The next linear transformation would immediately destroy the normalization
+
+Scale and shift would be reintroduced
+
+You’d be stabilizing the wrong interface
+
+Normalization belongs at the boundary between transformations.
+
+---
+
+### Why You Normalize Before the Activation
+
+Activations are nonlinear and often saturating.
+
+Examples:
+
+Sigmoid squashes large magnitudes
+
+ReLU zeroes out negative values
+
+If you normalize after activation:
+
+Information may already be lost
+
+Saturation may already have occurred
+
+Gradients may already be damaged
+
+Normalization is preventive, not corrective.
+
+Preventing Saturation Is Key
+
+Consider sigmoid or tanh.
+
+If z is too large or too small:
+
+Activation saturates
+
+Gradients go to zero
+
+Learning stalls
+
+Normalization keeps z in a range where:
+
+- Activations are responsive
+
+- Gradients are healthy
+
+Once saturation happens, normalization cannot undo it.
+
+---
+
+### What normalization removes vs what it preserves
+<img width="500" height="300" alt="ChatGPT Image Jan 2, 2026, 09_41_31 PM" src="https://github.com/user-attachments/assets/41be11f2-c84a-47c9-b63c-516091e7f4bb" />
+
+
+What normalization removes
+
+Normalization removes:
+
+- Arbitrary scale
+
+- Arbitrary offset
+
+- Batch- or layer-specific drift
+
+These are not meaningful information about the task.
+
+They are artifacts of:
+
+- Initialization
+
+- Parameter updates
+
+- Depth
+
+- Batch composition
+
+In other words, they are nuisance degrees of freedom.
+
+What normalization preserves
+
+Normalization preserves:
+
+Relative relationships between features
+
+Directional information in representation space
+
+Which features are large vs small relative to others
+
+And crucially:
+
+The model can reintroduce any scale or shift it actually needs
+
+That’s what the learned gamma and beta are for.
+
+---
+
 ### Key Takeaway
 
 Normalization layers do not change what a network can represent.  
