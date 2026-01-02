@@ -59,13 +59,9 @@ Statistics are computed per feature across the mini-batch.
 
 z_norm = (z - mean_batch) / sqrt(var_batch + eps)
 
-This enforces approximately zero mean and unit variance.
-
 **Step 4: Scale and shift (learned)**
 
 y = gamma * z_norm + beta
-
-gamma and beta are learnable and restore representational flexibility.
 
 **Step 5: Apply activation**
 
@@ -93,7 +89,7 @@ It improves optimization, not expressive power.
 
 ## Layer Normalization (LayerNorm)
 
-Layer Normalization normalizes activations **within a single example**, rather than across a batch.
+Layer Normalization normalizes activations **within a single example**, not across a batch.
 
 **Intuition**
 - Each sample is normalized independently
@@ -121,8 +117,6 @@ z = W a^(l-1) + b
 
 mean_layer = mean(z across features)  
 var_layer = variance(z across features)
-
-Statistics are computed independently per sample.
 
 **Step 3: Normalize**
 
@@ -182,70 +176,28 @@ A typical layer follows:
 
 linear → normalize → activate
 
-Each step has a distinct role.
-
 ---
 
-### What the Linear Transformation Does
+### Why This Ordering Matters
+
+**Linear transformation**
 
 z = W a^(l-1) + b
 
-The linear step:
-- Mixes features via weighted sums
-- Scales features via weights
-- Shifts features via bias
+- Mixes features
+- Scales features
+- Shifts distributions
 
-This is where most instability is introduced:
-- Large weights amplify signals
-- Many summed inputs increase variance
-- Biases shift distributions
+This is where most instability is introduced.
 
-As a result, z can have wildly different statistics across layers.
+**Normalization**
+- Stabilizes scale and offset
+- Resets statistics at the layer boundary
 
----
-
-### Why Normalize After the Linear Step
-
-Normalization must act on the raw signal produced by the weights.
-
-If normalization were applied before the linear step:
-- The linear transformation would immediately undo it
-- Scale and shift would reappear
-- The wrong interface would be stabilized
-
-Normalization belongs at the boundary between transformations.
-
----
-
-### Why Normalize Before the Activation
-
-Activations are nonlinear and often saturating.
-
-Examples:
-- Sigmoid squashes large magnitudes
-- ReLU discards negative values
-
-If normalization were applied after activation:
-- Information may already be lost
-- Saturation may already have occurred
-- Gradients may already be damaged
+**Activation**
+- Applies nonlinearity without saturating too early
 
 Normalization is preventive, not corrective.
-
----
-
-### Preventing Saturation Is Key
-
-If z becomes too large or too small:
-- Activations saturate
-- Gradients approach zero
-- Learning stalls
-
-Normalization keeps z in a range where:
-- Activations remain responsive
-- Gradients remain healthy
-
-Once saturation occurs, normalization cannot undo it.
 
 ---
 
@@ -253,137 +205,30 @@ Once saturation occurs, normalization cannot undo it.
 
 <img width="500" height="300" src="https://github.com/user-attachments/assets/41be11f2-c84a-47c9-b63c-516091e7f4bb" />
 
-**Normalization removes**
+**Removes**
 - Arbitrary scale
 - Arbitrary offset
 - Batch- or layer-specific drift
 
-These are nuisance degrees of freedom caused by:
-- Initialization
-- Parameter updates
-- Network depth
-- Batch composition
-
-**Normalization preserves**
+**Preserves**
 - Relative feature relationships
 - Directional structure in representation space
-- Which features are large or small relative to others
+- Relative importance between features
 
-Crucially, the model can reintroduce any useful scale or shift using learned gamma and beta.
-
----
-
-## What Does Normalization Act As a Counterweight To?
-
-Normalization acts as a stabilizing force against multiple sources of instability in deep neural networks — not just initialization and depth.
+Any useful scale or shift can be reintroduced via learned gamma and beta.
 
 ---
 
-### 1. Initialization
+## What Normalization Acts As a Counterweight To
 
-Weight initialization sets the initial scale of activations.
-
-Without normalization:
-- Poor initialization can cause exploding or vanishing activations
-- Early layers may saturate before learning starts
-
-With normalization:
-- Arbitrary scale and offset from initialization are removed
-- Training becomes less sensitive to how weights were initialized
-
-Effect:  
-Initialization matters less because normalization recenters and rescales activations every step.
-
----
-
-### 2. Depth
-
-Each layer:
-- Mixes features
-- Sums many inputs
-- Applies nonlinearities
-
-As depth increases:
-- Variance compounds
-- Distributions drift layer by layer
-
-Normalization:
-- Resets activation statistics at each layer
-- Prevents variance from exploding or vanishing across depth
-
-Effect:  
-Each layer receives a statistically stable input.
-
----
-
-### 3. Learning Rate
-
-Large learning rates:
-- Cause large weight updates
-- Lead to sudden shifts in activation distributions
-- Can destabilize training
-
-Normalization:
-- Dampens the effect of large parameter updates
-- Keeps activations in a safe range
-
-Effect:  
-Normalization often allows much higher learning rates.
-
----
-
-### 4. Gradient Scale and Flow
-
-Without normalization:
-- Some layers receive huge gradients
-- Others receive tiny gradients
-- Optimization becomes uneven and brittle
-
-Normalization:
-- Keeps activations in ranges where derivatives are well-behaved
-- Makes gradient magnitudes more uniform across layers
-
-Effect:  
-More predictable and stable gradient flow.
-
----
-
-### 5. Feature Scale Mismatch
-
-Different features can have:
-- Different natural scales
-- Different variances
-- Different dynamic ranges
-
-Normalization:
-- Removes scale dominance
-- Forces features to compete based on relative importance
-
-Effect:  
-Better feature learning and more balanced representations.
-
----
-
-### 6. Internal Distribution Drift During Training
-
-As weights update:
-- Earlier layers change
-- Downstream layers see shifting input distributions
-
-Normalization:
-- Reduces how much downstream layers are affected by upstream changes
-- Makes training more modular and stable
-
----
-
-### 7. Batch-to-Batch Noise (BatchNorm only)
-
-BatchNorm introduces:
-- Controlled stochasticity
-- Slight randomness in normalization statistics
-
-Effect:  
-Acts as implicit regularization and reduces overfitting.
+Normalization counteracts instability introduced by:
+- Initialization
+- Depth
+- Learning rate
+- Gradient scale imbalance
+- Feature scale mismatch
+- Internal distribution drift
+- Batch-level noise (BatchNorm)
 
 ---
 
@@ -399,7 +244,7 @@ It stabilizes optimization, not expressiveness.
 
 ---
 
-### Final Takeaway
+## Final Takeaway
 
 Normalization layers do not change what a network can represent.  
 They change how easily it can learn.
