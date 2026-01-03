@@ -21,27 +21,60 @@ Regularization introduces pressure toward simpler, more stable solutions.
 
 ### Explicit Regularization
 
-Explicit regularization adds constraints or penalties to the training objective.
+Explicit regularization modifies the training objective to discourage undesirable solutions.
 
-Common examples include:
+Common forms include:
 - Penalizing large weights
-- Limiting model capacity
 - Encouraging sparsity
+- Limiting effective model complexity
 
-These methods bias learning toward smoother, less complex solutions.
+These methods bias learning toward smoother, less sensitive solutions.
+
+---
+
+### L2 Regularization (Weight Penalty)
+
+L2 regularization penalizes large parameter values by adding a squared-weight penalty to the loss.
+
+Original loss:
+- $L(y, \hat{y})$
+
+With L2 regularization:
+- $L_{reg} = L(y, \hat{y}) + \lambda \|\theta\|^2$
+
+Where:
+- $\theta$ are the model parameters
+- $\lambda$ controls regularization strength
+- $\|\theta\|^2$ is the sum of squared weights
+
+Intuition:
+- Large weights create sharp decision boundaries
+- Sharp boundaries are sensitive to noise
+- Penalizing large weights encourages smoother functions
+
+L2 regularization:
+- Does not remove parameters
+- Does not change the architecture
+- Changes which solutions are preferred during optimization
+
+Bias terms are often excluded in practice.
 
 ---
 
 ### Weight Decay
 
-Weight decay discourages large parameter values.
+Weight decay is the optimization-time implementation of L2 regularization.
 
-Intuition:
-- Large weights lead to sharp decision boundaries
-- Smaller weights produce smoother functions
-- Smoother functions are less sensitive to noise
+Effectively:
+- Each update slightly shrinks weights toward zero
+- Large weights shrink more than small ones
 
-Weight decay is one of the most widely used regularization techniques.
+For plain SGD:
+- L2 regularization and weight decay are equivalent
+
+For adaptive optimizers:
+- They are not equivalent
+- AdamW decouples weight decay from adaptive scaling
 
 ---
 
@@ -52,34 +85,48 @@ Dropout randomly disables units during training.
 Intuition:
 - Forces the network to rely on multiple pathways
 - Prevents co-adaptation of features
-- Acts like training an ensemble of models
+- Acts like training many subnetworks
 
-At inference time, all units are active, but their contributions are effectively averaged.
+At inference time:
+- All units are active
+- Their contributions are effectively averaged
+
+Dropout regularizes representations, not weights.
 
 ---
 
 ### Early Stopping
 
-Early stopping halts training before the model begins to overfit.
+Early stopping halts training before overfitting begins.
 
 Intuition:
-- Training initially improves generalization
-- After a point, the model starts memorizing
-- Stopping early captures the best generalizing state
+- Early training improves generalization
+- Later training memorizes noise
+- The best model often appears before convergence
 
-This is a simple and powerful form of regularization.
+Early stopping acts as an implicit regularizer by limiting effective model capacity.
 
 ---
 
 ### Regularization Is About Biasing Learning
 
 Regularization does not prevent learning.  
-It changes *what* is easy for the model to learn.
+It changes *what* the model finds easy to learn.
 
 Well-chosen regularization:
 - Encourages robust representations
 - Reduces sensitivity to noise
-- Improves performance on unseen data
+- Favors flatter, more stable solutions
+
+---
+
+### Bias–Variance Perspective
+
+Regularization typically:
+- Increases bias slightly
+- Reduces variance significantly
+
+This tradeoff improves performance on unseen data.
 
 ---
 
@@ -88,4 +135,4 @@ Well-chosen regularization:
 Regularization shapes the solution space explored during training.
 
 It is not about making the model weaker.  
-It is about guiding the model toward solutions that generalize.
+It is about guiding optimization toward solutions that generalize.
