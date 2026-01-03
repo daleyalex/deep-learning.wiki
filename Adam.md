@@ -102,9 +102,10 @@ However, it is not always the best choice for final generalization performance.
 ### Limitations of Adam
 
 Despite its strengths, Adam can:
-- Converge to sharper minima
+- Converge to sharper minima. Adam tends to find sharper minima. SGD tends to find flatter minima.
 - Generalize worse than SGD with momentum in some cases
 - Mask poorly chosen learning rates
+<img width="1536" height="1024" alt="ChatGPT Image Jan 3, 2026, 10_53_06 AM" src="https://github.com/user-attachments/assets/e9fa08ca-8f02-4ec9-8fc7-5f266d529e68" />
 
 For this reason, some workflows switch from Adam to SGD later in training.
 
