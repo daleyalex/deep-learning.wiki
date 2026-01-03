@@ -34,6 +34,33 @@ These estimates allow Adam to:
 
 As a result, each parameter gets its own adaptive and momentum-informed update.
 
+initialize θ
+
+initialize m = 0
+
+initialize v = 0
+
+t = 0
+
+repeat:
+
+  t = t + 1
+
+  g = ∇θ L(θ)
+
+  m = β1 * m + (1 - β1) * g
+
+  v = β2 * v + (1 - β2) * (g * g)
+
+  m_hat = m / (1 - β1^t)
+
+  v_hat = v / (1 - β2^t)
+
+  θ = θ - α * m_hat / (sqrt(v_hat) + ε)
+
+until stopping condition
+
+
 ---
 
 ### Why Adam Works Well in Practice
