@@ -33,6 +33,20 @@ This balances learning across the network.
 
 Instead of treating all directions equally, RMSProp adapts to the geometry of the loss surface.
 
+initialize θ
+
+initialize s = 0
+
+repeat:
+  compute gradients g = ∇θ L(θ)
+
+  s = β * s + (1 - β) * (g * g)
+
+  θ = θ - α * g / (sqrt(s) + ε)
+
+until stopping condition
+
+
 ---
 
 ### How RMSProp Improves Training
