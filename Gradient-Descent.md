@@ -1,47 +1,132 @@
-## Gradient Descent
+# Gradient Descent
 
-Gradient descent is the fundamental algorithm used to train neural networks.  
-Its goal is to adjust model parameters so that the loss function becomes as small as possible.
+Gradient descent is the core optimization algorithm used to train neural networks.  
+Its goal is to adjust model parameters so that the loss becomes as small as possible.
 
-At a high level, gradient descent repeatedly answers one question:
+At a high level, it answers one question:
 
-How should the parameters change to reduce the loss?
+**How should the parameters change to reduce the loss?**
 
 ---
 
-### The Core Idea
+## Parameters and Loss
 
-A neural network defines a loss value for a given set of parameters.
+A neural network is a parameterized function $f_\theta(x)$.
+
+- $\theta$ represents all trainable parameters (weights, biases, embeddings)
+- The loss $L(y, \hat{y})$ measures how incorrect the model’s predictions are
+
+Training means finding $\theta$ such that $L$ is minimized.
+
+---
+
+## Core Idea
 
 If we slightly change a parameter:
 - The loss may increase
 - Or the loss may decrease
 
-The gradient tells us:
+The **gradient** tells us:
 - Which direction increases the loss
 - Which direction decreases the loss
 - How sensitive the loss is to each parameter
 
-Gradient descent moves parameters in the direction that most rapidly decreases the loss.
+Formally, the gradient is $\nabla_\theta L(\theta)$.
+
+The gradient points **uphill**.  
+Gradient descent moves parameters **downhill**.
 
 ---
 
-### Parameter Updates
+## Forward Pass
 
-Training proceeds iteratively.
+Each training step starts with a **forward pass**.
 
-At each step:
-- Compute the loss on the current data
-- Compute the gradient of the loss with respect to the parameters
-- Update the parameters in the opposite direction of the gradient
+- Input data flows through the network layer by layer
+- Each layer applies a linear transformation followed by an activation
+- The model produces a prediction $\hat{y}$
+- The loss $L(y, \hat{y})$ is computed
 
-Intuitively:
-- The gradient points uphill
-- Gradient descent steps downhill
+This answers:
 
-The size of each step is controlled by the learning rate.
+**Given the current parameters, how wrong is the model?**
 
 ---
+
+## Backward Pass (Backpropagation)
+
+After computing the loss, the **backward pass** runs.
+
+- Gradients are propagated from the loss back through the network
+- Each parameter receives $\partial L / \partial \theta$
+- The result is the full gradient $\nabla_\theta L(\theta)$
+
+Important:
+- Backpropagation **does not update parameters**
+- It only computes gradients
+
+---
+
+## Parameter Update Rule
+
+Once gradients are available, parameters are updated.
+
+Let:
+- $\theta_t$ be the parameters at step $t$
+- $\alpha$ be the learning rate
+- $\nabla_\theta L(\theta_t)$ be the gradients
+
+The update rule is:
+
+$\theta_{t+1} = \theta_t - \alpha \nabla_\theta L(\theta_t)$
+
+This equation defines gradient descent:
+- The gradient gives the direction
+- The learning rate controls the step size
+- Parameters move toward lower loss
+
+---
+
+## Role of the Learning Rate
+
+The learning rate controls how large each update step is.
+
+- Too large → unstable training, divergence
+- Too small → slow progress, stalled learning
+
+Choosing a good learning rate is often more important than choosing a sophisticated optimizer.
+
+---
+
+## Batch vs Stochastic Gradient Descent
+
+The difference lies in how the gradient is estimated.
+
+### Full-batch gradient descent
+- Uses the entire dataset per update
+- Stable but expensive
+
+### Stochastic gradient descent (SGD)
+- Uses one example per update
+- Fast but noisy
+
+### Mini-batch gradient descent
+- Uses small batches
+- Best balance of efficiency and stability
+- Most common in practice
+
+The update rule stays the same; only the gradient estimate changes.
+
+---
+
+## Complete Training Loop
+
+repeat:
+  forward pass → compute loss
+  backward pass → compute gradients
+  update parameters using gradient descent
+until stopping condition
+
 
 ### Role of the Learning Rate
 
