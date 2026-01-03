@@ -113,8 +113,6 @@ c. <a href="https://github.com/daleyalex/deep-learning/wiki/Data-Augmentation"> 
 
 d. <a href="https://github.com/daleyalex/deep-learning/wiki/Implicit-regularization"> Implicit regularization
 
-e. <a href="https://github.com/daleyalex/deep-learning/wiki/_new"> Bias–variance tradeoff (modern view)
-
 ### Part IV: Architectures
 
 a. <a href="https://github.com/daleyalex/deep-learning/wiki/Inductive-bias-and-architecture-choice"> Inductive bias & architecture choice
