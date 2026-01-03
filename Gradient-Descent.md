@@ -1,5 +1,3 @@
-# Gradient Descent
-
 Gradient descent is the core optimization algorithm used to train neural networks.  
 Its goal is to adjust model parameters so that the loss becomes as small as possible.
 
