@@ -20,6 +20,21 @@ In such cases, gradient descent:
 
 Momentum addresses this by smoothing the update direction.
 
+<img width="500" height="300" alt="ChatGPT Image Jan 3, 2026, 09_38_53 AM" src="https://github.com/user-attachments/assets/ef833476-bfc8-4678-aa77-959b1462baec" />
+
+
+initialize θ
+initialize v = 0
+
+repeat:
+  compute gradients g = ∇θ L(θ)
+
+  v = β * v + g
+
+  θ = θ - α * v
+
+until stopping condition
+
 ---
 
 ### Core Intuition
